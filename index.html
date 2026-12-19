@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURELLE — O ouro que se respira</title>
+<meta name="description" content="AURELLE: perfumes de luxo em edição limitada, feitos à mão com âmbar, rosa, oud e cítricos. Conceito fictício de portfólio.">
+<meta name="theme-color" content="#0b0906">
+<meta property="og:title" content="AURELLE — O ouro que se respira">
+<meta property="og:description" content="Três fragrâncias, um ritual. Marca fictícia criada como conceito de portfólio.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0906; --bg2:#13100b; --gold:#c9a45c; --gold-d:rgba(201,164,92,.35);
+  --cream:#f3ead9; --muted:rgba(243,234,217,.72); --line:rgba(201,164,92,.28);
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,serif; --sans:Inter,system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#0b0906;padding:10px 16px;z-index:200}
+.skip:focus{left:8px}
+.label{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400;color:var(--gold)}
+.serif{font-family:var(--serif)}
+em{font-family:var(--serif);font-style:italic;color:var(--gold);font-weight:400}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border-radius:999px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);transition:transform .35s,background .35s,color .35s}
+.btn-gold{background:var(--gold);color:#0b0906}
+.btn-gold:hover{background:var(--cream);border-color:var(--cream);transform:translateY(-2px)}
+.btn-line{color:var(--cream)}
+.btn-line:hover{background:var(--gold);color:#0b0906;transform:translateY(-2px)}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transform-origin:top}
+.ld-in{text-align:center;width:min(320px,70vw)}
+.ld-mask{overflow:hidden;padding:.1em 0}
+.ld-name{display:block;font-family:var(--serif);font-size:clamp(2.2rem,8vw,3.4rem);letter-spacing:.38em;padding-left:.38em;color:var(--cream)}
+.ld-bar{height:1px;background:var(--line);margin:22px 0 14px;overflow:hidden}
+.ld-fill{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.ld-count{font-size:.7rem;letter-spacing:.3em;color:var(--gold)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);background:linear-gradient(to bottom,rgba(11,9,6,.92),rgba(11,9,6,0))}
+.logo{font-family:var(--serif);font-size:1.45rem;letter-spacing:.34em;font-weight:500}
+.nav{display:flex;gap:40px}
+.nav a{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;padding:10px 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr .btn{min-height:44px;padding:0 22px}
+.burger{display:none;width:44px;height:44px;position:relative;z-index:120}
+.burger i{position:absolute;left:10px;right:10px;height:1px;background:var(--cream);transition:transform .35s,opacity .35s}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:26px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:110;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.mmenu.open{opacity:1;visibility:visible}
+.mmenu a.big{font-family:var(--serif);font-size:3rem;line-height:1.25;padding:6px 0}
+.mmenu .btn{margin-top:28px;align-self:flex-start}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr auto;padding:110px var(--pad) 0;overflow:hidden}
+.hero-bg{position:absolute;inset:-5%;z-index:0;background:
+  radial-gradient(ellipse 45% 55% at 72% 45%,rgba(201,164,92,.2),transparent 70%),
+  radial-gradient(ellipse 60% 40% at 10% 100%,rgba(201,164,92,.08),transparent 70%)}
+.hero-copy{position:relative;z-index:2;align-self:center;padding-bottom:40px}
+.hero-title{font-family:var(--serif);font-weight:300;font-size:clamp(4rem,10.5vw,10.5rem);line-height:.9;letter-spacing:-.02em}
+.hero-title .line{display:block;overflow:hidden;padding:.06em 0 .1em}
+.hero-title .line>span{display:block}
+.hero-title .l2{padding-left:clamp(24px,7vw,120px)}
+.hero-title .l3{padding-left:clamp(48px,14vw,240px)}
+.hero-title em{font-weight:300}
+.hero-sub{max-width:34ch;margin:34px 0 0 clamp(24px,7vw,120px);color:var(--muted);font-size:1rem}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 0 clamp(24px,7vw,120px)}
+.stage{position:relative;z-index:1;align-self:center;perspective:1100px;height:min(74vh,720px);display:grid;place-items:center}
+.stage-par{position:absolute;inset:0}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d}
+.layer{position:absolute;display:grid;place-items:center}
+.rings{inset:0}
+.rings svg{width:min(560px,100%);height:auto;overflow:visible}
+.cv{position:absolute;inset:-8%;width:116%;height:116%;pointer-events:none}
+.bottle-wrap{left:50%;top:50%;width:min(340px,62%);aspect-ratio:3/4.2;margin:-27% 0 0 -31%;transform-style:flat}
+.frame{position:relative;width:100%;height:100%;border-radius:999px 999px 14px 14px;overflow:hidden;background:#1a1510 }
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .ph{display:none}
+.noimg .ph{display:grid}
+.noimg img{display:none}
+.ph{position:absolute;inset:0;place-items:center;background:radial-gradient(circle at 50% 35%,#3a2e1a,#120e08 70%);font-family:var(--serif);letter-spacing:.3em;color:var(--gold);font-size:1.6rem;text-align:center}
+.ph::before{content:"";position:absolute;width:34%;height:46%;border:1px solid var(--gold);border-radius:6px 6px 14px 14px;top:26%;background:linear-gradient(160deg,rgba(201,164,92,.35),rgba(201,164,92,.05))}
+.ph span{position:relative;margin-top:52%;padding-left:.3em}
+.arch{left:50%;top:50%;width:min(400px,74%);aspect-ratio:3/4.5;margin:-31% 0 0 -37%;border:1px solid var(--gold);border-radius:999px 999px 0 0;border-bottom:0}
+.reflect{position:absolute;left:0;right:0;top:100%;height:100%;transform:scaleY(-1);opacity:.32;-webkit-mask-image:linear-gradient(to top,#000,transparent 55%);mask-image:linear-gradient(to top,#000,transparent 55%);pointer-events:none}
+.floor{position:absolute;left:50%;top:calc(100% + 4px);width:120%;height:30px;margin-left:-60%;background:radial-gradient(ellipse at center,rgba(0,0,0,.7),transparent 70%)}
+.tag{left:2%;bottom:20%;padding:12px 18px;border:1px solid var(--gold);background:#0b0906;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.tag b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.05rem;letter-spacing:.04em;text-transform:none;display:block;color:var(--cream)}
+.vert{right:-2%;top:50%;writing-mode:vertical-rl;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);}
+.hero-bar{grid-column:1/-1;position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 0 26px}
+.stats{display:flex;gap:clamp(24px,5vw,72px)}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1;color:var(--cream)}
+.stat span{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.bar-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* seções */
+section{position:relative}
+.wrap{padding:clamp(90px,14vw,190px) var(--pad)}
+.sec-title{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,6.5vw,6rem);line-height:1;letter-spacing:-.01em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .02em .12em;margin-right:.22em}
+.w>i{display:inline-block;font-style:inherit}
+
+.manifesto{padding:clamp(100px,16vw,220px) var(--pad);background:var(--bg2)}
+.manifesto .label{margin-bottom:34px;display:block}
+.mf{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,4.6vw,4.2rem);line-height:1.2;max-width:19em;margin-left:auto;margin-right:0}
+.mf span{opacity:.16;display:inline-block;margin-right:.24em}
+.mf span.g{color:var(--gold);font-style:italic}
+
+.col-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(60px,9vw,130px)}
+.col-head p{color:var(--muted);max-width:40ch;justify-self:end}
+.prod{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,7vw,110px);align-items:center;margin-bottom:clamp(80px,12vw,170px)}
+.prod.rev{grid-template-columns:.95fr 1.05fr}
+.prod.rev .p-media{order:2}
+.p-media{position:relative;perspective:1000px}
+.tcard{position:relative;transform-style:preserve-3d;aspect-ratio:4/4.6;overflow:hidden;border:1px solid var(--line);--mx:50%;--my:50%;background:#14100a}
+.tcard .frame{position:absolute;inset:7% 14% 0;height:auto;border-radius:999px 999px 0 0}
+.tcard .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 260px at var(--mx) var(--my),rgba(243,234,217,.2),transparent 70%);opacity:0;transition:opacity .4s}
+.tcard:hover .glow{opacity:1}
+.p1 img{object-position:50% 40%}
+.p2 img{object-position:40% 50%;filter:hue-rotate(-28deg) saturate(1.1)}
+.p3 img{object-position:60% 55%;filter:hue-rotate(30deg) brightness(1.08) saturate(.9)}
+.p-num{position:absolute;left:18px;top:12px;font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--gold);z-index:2}
+.p-big{position:absolute;right:-.05em;bottom:-.18em;font-family:var(--serif);font-size:clamp(8rem,18vw,16rem);line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold-d);z-index:0;pointer-events:none}
+.p-body .label{display:block;margin-bottom:18px}
+.p-name{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,5vw,4.6rem);line-height:1}
+.p-notes{margin:20px 0;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--gold)}
+.p-desc{color:var(--muted);max-width:42ch}
+.p-foot{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:34px}
+.price{font-family:var(--serif);font-size:2rem;font-weight:400}
+.price small{font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;color:var(--muted);display:block;text-transform:uppercase}
+
+.notes{background:var(--bg2);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,8vw,130px);align-items:start}
+.notes .intro p{color:var(--muted);margin-top:26px;max-width:36ch}
+.nrow{border-top:1px solid var(--line);padding:30px 0 34px;display:grid;grid-template-columns:140px 1fr;gap:10px 30px}
+.nrow:last-child{border-bottom:1px solid var(--line)}
+.nrow h3{font-family:var(--serif);font-size:1.9rem;font-weight:300;grid-row:span 2}
+.nrow h3 small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.nrow p{font-family:var(--serif);font-style:italic;font-size:1.35rem}
+.track{height:2px;background:var(--line);position:relative;align-self:center}
+.fill{position:absolute;inset:0;background:var(--gold);transform:scaleX(var(--v));transform-origin:left}
+.pct{position:absolute;right:0;top:-24px;font-size:.62rem;letter-spacing:.2em;color:var(--gold)}
+
+.ritual .sec-title{margin-bottom:clamp(60px,9vw,120px)}
+.step{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:clamp(20px,5vw,80px);border-top:1px solid var(--line);padding:30px 0 clamp(40px,6vw,80px)}
+.step .n{font-family:var(--serif);font-weight:300;font-size:clamp(6rem,17vw,15rem);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--gold)}
+.step h3{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,4.5vw,4rem);line-height:1}
+.step p{color:var(--muted);max-width:38ch;margin-top:14px}
+.step:nth-child(3){margin-left:clamp(0px,10vw,160px)}
+.step:nth-child(4){margin-left:clamp(0px,20vw,320px)}
+.step:last-child{border-bottom:1px solid var(--line)}
+
+.final{text-align:center;padding:clamp(100px,14vw,200px) var(--pad) 60px;background:radial-gradient(ellipse 60% 50% at 50% 55%,rgba(201,164,92,.13),transparent 70%),var(--bg);overflow:hidden}
+.giant{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,15.5vw,16rem);line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px var(--gold);display:block;max-width:100%}
+.final h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.5rem,3vw,2.4rem);margin:34px auto 34px;max-width:24em}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:clamp(70px,9vw,120px);padding-top:24px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:left}
+
+/* mobile */
+@media (max-width:900px){
+  .nav,.hdr>.btn{display:none}
+  .burger{display:block}
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding-top:84px}
+  .stage{order:-1;height:min(52vh,420px);margin:0 -4%}
+  .bottle-wrap{width:48%}
+  .arch{width:58%}
+  .tag{left:0;bottom:12%;padding:9px 12px}
+  .hero-copy{padding:10px 0 30px}
+  .hero-title{font-size:clamp(3.4rem,17vw,5.4rem);line-height:.92}
+  .hero-title .l2{padding-left:0}
+  .hero-title .l3{padding-left:14vw}
+  .hero-sub,.hero-ctas{margin-left:0}
+  .stats{width:100%;justify-content:space-between;gap:12px}
+  .bar-ctas{width:100%}.bar-ctas .btn{flex:1}
+  .hero-ctas{display:none}
+  .col-head,.prod,.prod.rev,.notes{grid-template-columns:1fr}
+  .col-head p{justify-self:start}
+  .prod.rev .p-media{order:0}
+  .nrow{grid-template-columns:1fr}
+  .nrow h3{grid-row:auto}
+  .step{grid-template-columns:1fr;gap:10px}
+  .step:nth-child(n){margin-left:0}
+  .step .n{font-size:7rem}
+  .btn{width:auto}
+  .p-foot .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#colecao">Pular para o conteúdo</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-in">
+    <div class="ld-mask"><span class="ld-name" id="ldName">AURELLE</span></div>
+    <div class="ld-bar"><span class="ld-fill" id="ldFill"></span></div>
+    <div class="ld-count" id="ldCount">000</div>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <a class="logo" href="#topo" aria-label="AURELLE, início">AURELLE</a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#colecao">Coleção</a><a href="#notas">Notas</a><a href="#ritual">Ritual</a>
+  </nav>
+  <a class="btn btn-gold" data-wa="Olá! Vi a AURELLE e gostaria de conhecer as fragrâncias." href="#">Pedir pelo WhatsApp</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menu"><i></i><i></i></button>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <a class="big" href="#colecao">Coleção</a><a class="big" href="#notas">Notas</a><a class="big" href="#ritual">Ritual</a>
+  <a class="btn btn-gold" data-wa="Olá! Vi a AURELLE e gostaria de conhecer as fragrâncias." href="#">Pedir pelo WhatsApp</a>
+</div>
+
+<main id="topo">
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-copy" id="heroCopy">
+    <h1 class="hero-title" aria-label="O ouro que se respira.">
+      <span class="line l1"><span>O ouro</span></span>
+      <span class="line l2"><span>que se</span></span>
+      <span class="line l3"><span><em>respira.</em></span></span>
+    </h1>
+    <p class="hero-sub">Três fragrâncias feitas à mão, em lotes pequenos. Âmbar, rosa e luz, para ficar na pele depois que você sai da sala.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#colecao">Descobrir a coleção</a>
+      <a class="btn btn-line" data-wa="Olá! Quero falar sobre as fragrâncias AURELLE." href="#">Falar no WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="stage-par" id="stagePar">
+      <div class="tilt" id="tilt">
+        <div class="layer rings" id="rings" aria-hidden="true">
+          <svg viewBox="0 0 560 560" fill="none" stroke="#c9a45c">
+            <circle cx="280" cy="280" r="270" stroke-opacity=".28"/>
+            <circle cx="280" cy="280" r="215" stroke-opacity=".18" stroke-dasharray="2 10"/>
+            <circle cx="280" cy="280" r="160" stroke-opacity=".3"/>
+          </svg>
+        </div>
+        <canvas class="layer cv" id="cvBack" aria-hidden="true"></canvas>
+        <div class="layer arch" id="arch" aria-hidden="true"></div>
+        <div class="layer bottle-wrap" id="bottle">
+          <div class="frame" id="heroFrame">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop" alt="Frasco de perfume dourado sobre fundo escuro, representando o AURELLE No. 1" fetchpriority="high" width="1200" height="1600">
+            <div class="ph" aria-hidden="true"><span>AURELLE</span></div>
+          </div>
+          <div class="reflect frame" id="reflect" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop" alt="" width="1200" height="1600">
+            <div class="ph"><span>AURELLE</span></div>
+          </div>
+          <div class="floor" aria-hidden="true"></div>
+        </div>
+        <div class="layer tag" id="tag"><span>Ícone · <b>AURELLE No. 1</b></span></div>
+        <div class="layer vert" id="vert" aria-hidden="true">Edição limitada · Lote 01</div>
+        <canvas class="layer cv" id="cvFront" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bar" id="heroBar">
+    <div class="stats">
+      <div class="stat"><b>12</b><span>notas</span></div>
+      <div class="stat"><b>48h</b><span>de fixação</span></div>
+      <div class="stat"><b>Feito</b><span>à mão</span></div>
+    </div>
+    <div class="bar-ctas">
+      <a class="btn btn-gold" href="#colecao">Descobrir a coleção</a>
+      <a class="btn btn-line" data-wa="Olá! Quero falar sobre as fragrâncias AURELLE." href="#">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" aria-labelledby="mfl">
+  <span class="label" id="mfl">Manifesto</span>
+  <p class="mf" id="mf">Um perfume não se veste. Ele se lembra. A AURELLE nasce de resinas lentas, flores colhidas ainda no escuro e um ouro invisível que fica na pele quando a conversa já acabou.</p>
+</section>
+
+<section class="wrap" id="colecao" aria-labelledby="colT">
+  <div class="col-head">
+    <h2 class="sec-title split" id="colT">A coleção, em três <em>atos.</em></h2>
+    <p class="fade">Cada frasco é fechado à mão em lotes de poucas centenas. Escolha o que combina com a sua hora do dia.</p>
+  </div>
+
+  <article class="prod fade">
+    <div class="p-media"><div class="tcard p1" data-tilt>
+      <span class="p-num">No. 1</span><span class="p-big" aria-hidden="true">1</span>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop" alt="AURELLE No. 1, frasco dourado" loading="lazy" width="1200" height="1600"><div class="ph"><span>No. 1</span></div></div>
+      <div class="glow"></div>
+    </div></div>
+    <div class="p-body">
+      <span class="label">Âmbar · Baunilha</span>
+      <h3 class="p-name">AURELLE <em>No. 1</em></h3>
+      <p class="p-notes">Calor de âmbar, baunilha escura</p>
+      <p class="p-desc">A assinatura da casa. Abre com resina morna, desce para uma baunilha seca, sem açúcar, e termina em madeira polida. Para noites longas.</p>
+      <div class="p-foot"><div class="price"><small>50 ml</small>R$ 689</div>
+      <a class="btn btn-gold" data-wa="Olá! Quero pedir o AURELLE No. 1 (âmbar e baunilha), R$ 689." href="#">Pedir esta fragrância</a></div>
+    </div>
+  </article>
+
+  <article class="prod rev fade">
+    <div class="p-media"><div class="tcard p2" data-tilt>
+      <span class="p-num">No. 2</span><span class="p-big" aria-hidden="true">2</span>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop" alt="AURELLE No. 2, frasco em tom rosado" loading="lazy" width="1200" height="1600"><div class="ph"><span>No. 2</span></div></div>
+      <div class="glow"></div>
+    </div></div>
+    <div class="p-body">
+      <span class="label">Rosa · Oud</span>
+      <h3 class="p-name">AURELLE <em>No. 2</em></h3>
+      <p class="p-notes">Rosa de Damasco sobre oud fumê</p>
+      <p class="p-desc">Pétalas ainda úmidas pousadas numa madeira escura. Intenso sem pesar, com um fio de fumaça que aparece só de perto.</p>
+      <div class="p-foot"><div class="price"><small>50 ml</small>R$ 749</div>
+      <a class="btn btn-gold" data-wa="Olá! Quero pedir o AURELLE No. 2 (rosa e oud), R$ 749." href="#">Pedir esta fragrância</a></div>
+    </div>
+  </article>
+
+  <article class="prod fade">
+    <div class="p-media"><div class="tcard p3" data-tilt>
+      <span class="p-num">No. 3</span><span class="p-big" aria-hidden="true">3</span>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop" alt="AURELLE No. 3, frasco em tom claro" loading="lazy" width="1200" height="1600"><div class="ph"><span>No. 3</span></div></div>
+      <div class="glow"></div>
+    </div></div>
+    <div class="p-body">
+      <span class="label">Cítricos · Almíscar</span>
+      <h3 class="p-name">AURELLE <em>No. 3</em></h3>
+      <p class="p-notes">Bergamota ao sol, almíscar de pele limpa</p>
+      <p class="p-desc">A mais leve da coleção. Cítricos brilhantes que se aquietam num almíscar macio, quase uma segunda pele. Para os dias claros.</p>
+      <div class="p-foot"><div class="price"><small>50 ml</small>R$ 629</div>
+      <a class="btn btn-gold" data-wa="Olá! Quero pedir o AURELLE No. 3 (cítricos e almíscar), R$ 629." href="#">Pedir esta fragrância</a></div>
+    </div>
+  </article>
+</section>
+
+<section class="wrap notes" id="notas" aria-labelledby="noT">
+  <div class="intro">
+    <span class="label">Pirâmide olfativa · No. 1</span>
+    <h2 class="sec-title split" id="noT" style="margin-top:20px">Como o <em>No. 1</em> se revela.</h2>
+    <p class="fade">Três momentos, uma única linha de ouro. A intensidade abaixo é conceitual: serve para mostrar o desenho da fragrância.</p>
+  </div>
+  <div class="nlist">
+    <div class="nrow"><h3>Topo<small>0–30 min</small></h3><p>Bergamota, pimenta rosa, cardamomo</p><div class="track"><span class="pct">70%</span><span class="fill" style="--v:.7"></span></div></div>
+    <div class="nrow"><h3>Coração<small>1–4 h</small></h3><p>Âmbar, íris, flor de laranjeira</p><div class="track"><span class="pct">90%</span><span class="fill" style="--v:.9"></span></div></div>
+    <div class="nrow"><h3>Fundo<small>4–48 h</small></h3><p>Baunilha escura, sândalo, benjoim</p><div class="track"><span class="pct">100%</span><span class="fill" style="--v:1"></span></div></div>
+  </div>
+</section>
+
+<section class="wrap ritual" id="ritual" aria-labelledby="riT">
+  <h2 class="sec-title split" id="riT">Um ritual de <em>três gestos.</em></h2>
+  <div class="steps">
+    <div class="step fade"><span class="n" aria-hidden="true">01</span><div><h3>Borrife</h3><p>Duas borrifadas no pulso e uma na nuca, a quinze centímetros da pele.</p></div></div>
+    <div class="step fade"><span class="n" aria-hidden="true">02</span><div><h3>Espere</h3><p>Não esfregue. Deixe o calor do corpo abrir as notas, uns dez minutos.</p></div></div>
+    <div class="step fade"><span class="n" aria-hidden="true">03</span><div><h3>Seja <em>notada.</em></h3><p>O resto é com o ouro. Ele vai chegar antes de você e ficar depois.</p></div></div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="fiT">
+  <span class="giant" aria-hidden="true">AURELLE</span>
+  <h2 id="fiT">Escolha a sua hora do dia. A gente cuida do <em>resto.</em></h2>
+  <a class="btn btn-gold" data-wa="Olá! Quero escolher minha fragrância AURELLE." href="#">Pedir pelo WhatsApp</a>
+  <footer><span>© 2026 AURELLE</span><span>Marca fictícia — conceito de portfólio KiraDev</span></footer>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  /* ====== TROCAR AQUI: número de WhatsApp real (formato: código do país + DDD + número, só dígitos) ====== */
+  var WA_NUMBER = "5500000000000";
+  /* Imagem do frasco: troque a URL nos <img> do hero e da coleção (busque por "images.unsplash.com"). */
+
+  document.querySelectorAll("[data-wa]").forEach(function(a){
+    a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(a.dataset.wa);
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+  });
+
+  /* fallback de imagem */
+  document.querySelectorAll(".frame img").forEach(function(img){
+    function bad(){ img.parentElement.classList.add("noimg"); }
+    img.addEventListener("error", bad);
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) bad();
+  });
+
+  /* menu mobile */
+  var burger = document.getElementById("burger"), mm = document.getElementById("mmenu");
+  function setMenu(open){
+    mm.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    mm.setAttribute("aria-hidden", !open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  burger.addEventListener("click", function(){ setMenu(!mm.classList.contains("open")); });
+  mm.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && mm.classList.contains("open")){ setMenu(false); burger.focus(); } });
+
+  var loader = document.getElementById("loader");
+  function killLoader(){ loader.style.display = "none"; }
+
+  if (!window.gsap || !window.ScrollTrigger){ killLoader(); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var desktop = matchMedia("(min-width: 901px)").matches;
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* divide texto em palavras (preserva <em>) */
+  function split(el){
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if (n.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(t){
+            if (!t) return;
+            if (/^\s+$/.test(t)){ frag.appendChild(document.createTextNode(" ")); return; }
+            var w = document.createElement("span"); w.className = "w";
+            var i = document.createElement("i"); i.textContent = t; w.appendChild(i); frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1){ walk(n); }
+      });
+    })(el);
+  }
+
+  /* partículas */
+  var parts = [];
+  function makeField(cv, n, big){
+    var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 1.5), list = [];
+    function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    function reset(p, init){ p.x = Math.random()*W; p.y = init ? Math.random()*H : H + 10; p.r = (big ? 1.6 : .8) + Math.random()*(big ? 2.2 : 1.6); p.v = .12 + Math.random()*.35; p.a = .25 + Math.random()*.6; p.s = Math.random()*6.28; }
+    size(); for (var i=0;i<n;i++){ var p = {}; reset(p,true); list.push(p); }
+    addEventListener("resize", size);
+    var t = 0;
+    return { draw:function(){
+      ctx.clearRect(0,0,W,H); t += .01; ctx.fillStyle = "#c9a45c";
+      for (var i=0;i<list.length;i++){ var p = list[i];
+        p.y -= p.v; p.x += Math.sin(t + p.s) * .25;
+        if (p.y < -10) reset(p,false);
+        ctx.globalAlpha = p.a * Math.min(1, (H - p.y)/80, p.y/80 + .3);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      } ctx.globalAlpha = 1; } };
+  }
+  var cvB = document.getElementById("cvBack"), cvF = document.getElementById("cvFront");
+  var fieldB, fieldF, running = false, raf;
+  if (!reduce){
+    var count = desktop ? 30 : 16;
+    fieldB = makeField(cvB, count, false); fieldF = makeField(cvF, count, true);
+    function loop(){ if (!running) return; fieldB.draw(); fieldF.draw(); raf = requestAnimationFrame(loop); }
+    new IntersectionObserver(function(es){
+      var vis = es[0].isIntersecting;
+      if (vis && !running){ running = true; loop(); } else if (!vis){ running = false; cancelAnimationFrame(raf); }
+    }).observe(document.getElementById("hero"));
+  } else { cvB.style.display = cvF.style.display = "none"; }
+
+  /* profundidades 3D */
+  gsap.set("#rings", {z:-140}); gsap.set("#cvBack", {z:-90}); gsap.set("#arch", {z:-40});
+  gsap.set("#bottle", {z:0}); gsap.set("#vert", {z:50, yPercent:-50}); gsap.set("#tag", {z:100}); gsap.set("#cvFront", {z:150});
+
+  /* tilt do mouse no hero */
+  if (fine && desktop && !reduce){
+    var tiltEl = document.getElementById("tilt");
+    var qy = gsap.quickTo(tiltEl, "rotationY", {duration:.9, ease:"power3.out"});
+    var qx = gsap.quickTo(tiltEl, "rotationX", {duration:.9, ease:"power3.out"});
+    var hero = document.getElementById("hero");
+    hero.addEventListener("mousemove", function(e){
+      var r = hero.getBoundingClientRect();
+      qy(((e.clientX - r.left)/r.width - .5) * 20);
+      qx(-((e.clientY - r.top)/r.height - .5) * 20);
+    });
+    hero.addEventListener("mouseleave", function(){ qy(0); qx(0); });
+  }
+
+  /* flutuação contínua */
+  if (!reduce) gsap.delayedCall(2.6, function(){
+    gsap.to("#bottle", {y:-14, duration:3.2, ease:"sine.inOut", yoyo:true, repeat:-1});
+    gsap.to("#bottle", {rotation:1, duration:5, ease:"sine.inOut", yoyo:true, repeat:-1});
+    gsap.to("#rings svg", {rotation:360, duration:120, ease:"none", repeat:-1});
+    gsap.to("#tag", {y:-8, duration:3.8, ease:"sine.inOut", yoyo:true, repeat:-1});
+  });
+
+  /* parallax de scroll */
+  if (!reduce && desktop){
+    gsap.to("#stagePar", {y:-70, ease:"none", scrollTrigger:{trigger:"#hero", start:"top top", end:"bottom top", scrub:true}});
+    gsap.to("#heroBg", {y:140, ease:"none", scrollTrigger:{trigger:"#hero", start:"top top", end:"bottom top", scrub:true}});
+    gsap.to("#heroCopy", {y:60, ease:"none", scrollTrigger:{trigger:"#hero", start:"top top", end:"bottom top", scrub:true}});
+  }
+
+  /* títulos por palavra e fade-up */
+  document.querySelectorAll(".split").forEach(function(el){
+    split(el);
+    gsap.set(el.querySelectorAll(".w>i"), {yPercent:110});
+    gsap.to(el.querySelectorAll(".w>i"), {yPercent:0, duration:1, ease:"power4.out", stagger:.07, scrollTrigger:{trigger:el, start:"top 85%", once:true}});
+  });
+  gsap.utils.toArray(".fade").forEach(function(el){
+    gsap.from(el, {y:50, opacity:0, duration:1, ease:"power3.out", scrollTrigger:{trigger:el, start:"top 88%", once:true}});
+  });
+
+  /* manifesto palavra por palavra */
+  var mf = document.getElementById("mf"), words = mf.textContent.trim().split(/\s+/);
+  mf.setAttribute("aria-label", mf.textContent.trim());
+  mf.innerHTML = words.map(function(w){ return '<span aria-hidden="true"' + (/^(lembra|ouro)/i.test(w) ? ' class="g"' : '') + '>' + w + '</span>'; }).join(" ");
+  gsap.to("#mf span", {opacity:1, stagger:.1, ease:"none", scrollTrigger:{trigger:"#mf", start:"top 80%", end:"bottom 45%", scrub:true}});
+
+  /* barras de notas */
+  gsap.utils.toArray(".fill").forEach(function(f, i){
+    gsap.from(f, {scaleX:0, duration:1.6, ease:"power3.out", delay:i*.15, scrollTrigger:{trigger:f, start:"top 90%", once:true}});
+  });
+
+  /* ritual: numerais */
+  gsap.utils.toArray(".step .n").forEach(function(n){
+    gsap.from(n, {x:-60, opacity:0, duration:1.2, ease:"power3.out", scrollTrigger:{trigger:n, start:"top 88%", once:true}});
+  });
+
+  /* tilt dos cards da coleção */
+  if (fine && desktop && !reduce){
+    document.querySelectorAll("[data-tilt]").forEach(function(c){
+      var ry = gsap.quickTo(c, "rotationY", {duration:.6, ease:"power3.out"});
+      var rx = gsap.quickTo(c, "rotationX", {duration:.6, ease:"power3.out"});
+      c.addEventListener("mousemove", function(e){
+        var r = c.getBoundingClientRect(), px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+        ry((px - .5) * 24); rx(-(py - .5) * 24);
+        c.style.setProperty("--mx", (px*100) + "%"); c.style.setProperty("--my", (py*100) + "%");
+      });
+      c.addEventListener("mouseleave", function(){ ry(0); rx(0); });
+    });
+  }
+
+  /* loader + entrada do hero */
+  function intro(){
+    var tl = gsap.timeline({defaults:{ease:"power3.out"}});
+    tl.from("#heroBg", {scale:1.15, duration:1.6, ease:"power2.out"}, 0)
+      .from(".hero-title .line>span", {yPercent:115, duration:1.1, stagger:.12}, .05)
+      .from(".hero-sub,.hero-ctas", {y:24, opacity:0, duration:.9, stagger:.1}, .6)
+      .from("#bottle", {y:80, opacity:0, rotation:-4, duration:1.3}, .2)
+      .from("#arch", {opacity:0, scale:.9, duration:1.2}, .4)
+      .from("#rings", {opacity:0, scale:.85, duration:1.4}, .3)
+      .from("#tag", {opacity:0, x:-30, duration:.9}, .9)
+      .from("#vert", {opacity:0, duration:.9}, 1)
+      .from("#heroBar", {y:30, opacity:0, duration:.9}, 1)
+      .from(".hdr > *", {y:-20, opacity:0, duration:.8, stagger:.08}, 1.1);
+  }
+  var count = {v:0}, ldCount = document.getElementById("ldCount"), ldFill = document.getElementById("ldFill");
+  var lt = gsap.timeline({onComplete:function(){ killLoader(); }});
+  lt.from("#ldName", {yPercent:110, duration:.6, ease:"power3.out"}, 0)
+    .to(count, {v:100, duration:1, ease:"power1.inOut", onUpdate:function(){
+        var n = Math.round(count.v); ldCount.textContent = String(n).padStart(3,"0"); ldFill.style.transform = "scaleX(" + (n/100) + ")";
+      }}, 0)
+    .add(intro, 1.0)
+    .to("#loader", {scaleY:0, duration:.55, ease:"power4.inOut"}, 1.0);
+  setTimeout(killLoader, 4000);
+})();
+</script>
+</body>
+</html>
