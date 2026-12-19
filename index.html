@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AURELLE — O ouro que se respira</title>
 <meta name="description" content="AURELLE: perfumes de luxo em edição limitada, feitos à mão com âmbar, rosa, oud e cítricos. Conceito fictício de portfólio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230b0906%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2722%27 text-anchor=%27middle%27 fill=%27%23c9a45c%27 font-family=%27serif%27%3EA%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0b0906">
 <meta property="og:title" content="AURELLE — O ouro que se respira">
 <meta property="og:description" content="Três fragrâncias, um ritual. Marca fictícia criada como conceito de portfólio.">
@@ -55,7 +56,7 @@ em{font-family:var(--serif);font-style:italic;color:var(--gold);font-weight:400}
 .nav a{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;padding:10px 0;position:relative}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
 .nav a:hover::after{transform:scaleX(1)}
-.hdr .btn{min-height:44px;padding:0 22px}
+.hdr .btn{min-height:44px;padding:0 22px;transition:background .35s,color .35s}
 .burger{display:none;width:44px;height:44px;position:relative;z-index:120}
 .burger i{position:absolute;left:10px;right:10px;height:1px;background:var(--cream);transition:transform .35s,opacity .35s}
 .burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:26px}
@@ -72,14 +73,13 @@ em{font-family:var(--serif);font-style:italic;color:var(--gold);font-weight:400}
   radial-gradient(ellipse 45% 55% at 72% 45%,rgba(201,164,92,.2),transparent 70%),
   radial-gradient(ellipse 60% 40% at 10% 100%,rgba(201,164,92,.08),transparent 70%)}
 .hero-copy{position:relative;z-index:2;align-self:center;padding-bottom:40px}
-.hero-title{font-family:var(--serif);font-weight:300;font-size:clamp(4rem,10.5vw,10.5rem);line-height:.9;letter-spacing:-.02em}
+.hero-title{font-family:var(--serif);font-weight:300;font-size:clamp(4rem,min(10.5vw,19vh),10.5rem);line-height:.9;letter-spacing:-.02em}
 .hero-title .line{display:block;overflow:hidden;padding:.06em 0 .1em}
 .hero-title .line>span{display:block}
 .hero-title .l2{padding-left:clamp(24px,7vw,120px)}
 .hero-title .l3{padding-left:clamp(48px,14vw,240px)}
 .hero-title em{font-weight:300}
 .hero-sub{max-width:34ch;margin:34px 0 0 clamp(24px,7vw,120px);color:var(--muted);font-size:1rem}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 0 clamp(24px,7vw,120px)}
 .stage{position:relative;z-index:1;align-self:center;perspective:1100px;height:min(74vh,720px);display:grid;place-items:center}
 .stage-par{position:absolute;inset:0}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d}
@@ -112,7 +112,7 @@ em{font-family:var(--serif);font-style:italic;color:var(--gold);font-weight:400}
 section{position:relative}
 .wrap{padding:clamp(90px,14vw,190px) var(--pad)}
 .sec-title{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,6.5vw,6rem);line-height:1;letter-spacing:-.01em}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .02em .12em;margin-right:.22em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .02em .12em}
 .w>i{display:inline-block;font-style:inherit}
 
 .manifesto{padding:clamp(100px,16vw,220px) var(--pad);background:var(--bg2)}
@@ -182,10 +182,10 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
   .hero-title{font-size:clamp(3.4rem,17vw,5.4rem);line-height:.92}
   .hero-title .l2{padding-left:0}
   .hero-title .l3{padding-left:14vw}
-  .hero-sub,.hero-ctas{margin-left:0}
+  .hero-sub{margin-left:0}
+  .vert{display:none}
   .stats{width:100%;justify-content:space-between;gap:12px}
   .bar-ctas{width:100%}.bar-ctas .btn{flex:1}
-  .hero-ctas{display:none}
   .col-head,.prod,.prod.rev,.notes{grid-template-columns:1fr}
   .col-head p{justify-self:start}
   .prod.rev .p-media{order:0}
@@ -234,10 +234,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
       <span class="line l3"><span><em>respira.</em></span></span>
     </h1>
     <p class="hero-sub">Três fragrâncias feitas à mão, em lotes pequenos. Âmbar, rosa e luz, para ficar na pele depois que você sai da sala.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-gold" href="#colecao">Descobrir a coleção</a>
-      <a class="btn btn-line" data-wa="Olá! Quero falar sobre as fragrâncias AURELLE." href="#">Falar no WhatsApp</a>
-    </div>
   </div>
 
   <div class="stage" id="stage">
@@ -542,7 +538,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
     var tl = gsap.timeline({defaults:{ease:"power3.out"}});
     tl.from("#heroBg", {scale:1.15, duration:1.6, ease:"power2.out"}, 0)
       .from(".hero-title .line>span", {yPercent:115, duration:1.1, stagger:.12}, .05)
-      .from(".hero-sub,.hero-ctas", {y:24, opacity:0, duration:.9, stagger:.1}, .6)
+      .from(".hero-sub", {y:24, opacity:0, duration:.9, stagger:.1}, .6)
       .from("#bottle", {y:80, opacity:0, rotation:-4, duration:1.3}, .2)
       .from("#arch", {opacity:0, scale:.9, duration:1.2}, .4)
       .from("#rings", {opacity:0, scale:.85, duration:1.4}, .3)
