@@ -1,0 +1,29 @@
+# AURELLE
+
+> AURELLE é uma perfumaria de lotes pequenos: fragrâncias de 50 ml em frascos numerados, com a origem de cada ingrediente impressa na caixa. Marca fictícia criada como conceito de portfólio por KiraDev: lotes, preços e prazos são ilustrativos.
+
+A AURELLE descreve cada fragrância pelo ingrediente, pela origem e pelo tempo de maceração. Pedidos seriam feitos pelo WhatsApp, por ordem de chegada. O site é estático, não coleta dados e não usa cookies.
+
+## Fragrâncias (frascos de 50 ml)
+
+- [AURELLE No. 1, âmbar e baunilha, R$ 689](https://aurelle-landing.vercel.app/#produto-no1): baunilha de Madagascar (colheita 2025), benjoim de Sumatra e sândalo; 90 dias em barril de carvalho francês; Lote 07, 300 frascos. Fórmula de Lúcia Verdan, perfumista da casa.
+- [AURELLE No. 2, rosa e oud, R$ 749](https://aurelle-landing.vercel.app/#produto-no2): rosa de Grasse e oud de Assam em óleo de cedro; 60 dias em tanque de aço inox; Lote 04, 240 frascos.
+- [AURELLE No. 3, cítricos e almíscar, R$ 629](https://aurelle-landing.vercel.app/#produto-no3): bergamota da Calábria prensada a frio e almíscar branco; 30 dias de repouso; Lote 02, 360 frascos.
+
+## Informações
+
+- [Coleção e preços](https://aurelle-landing.vercel.app/#colecao)
+- [Notas olfativas do No. 1](https://aurelle-landing.vercel.app/#notas)
+- [Como usar](https://aurelle-landing.vercel.app/#ritual)
+- [Perguntas frequentes](https://aurelle-landing.vercel.app/#faq): duração, frete, pagamento, troca e ingredientes
+
+## Legal
+
+- [Política de Privacidade](https://aurelle-landing.vercel.app/privacidade)
+- [Termos de Uso](https://aurelle-landing.vercel.app/termos)
+
+## Pendências (dados reais que ainda não existem)
+
+- WhatsApp real, CNPJ, endereço e e-mail do responsável.
+- Política de frete e meios de pagamento.
+- Lista completa de componentes (INCI) e alergênicos.

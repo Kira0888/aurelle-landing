@@ -1,0 +1,18 @@
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/fraunces-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/inter-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f4efe6}
+body{font-family:Inter,system-ui,sans-serif;font-size:1.0625rem;line-height:1.7;color:#2a231d}
+header{background:#0b0805;padding:18px clamp(20px,5vw,72px)}
+header a{font-family:Fraunces,Georgia,serif;font-size:1.3rem;letter-spacing:.2em;color:#f3ead9;text-decoration:none}
+main{max-width:46rem;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(20px,5vw,32px)}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:380;color:#171310;letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08;margin-bottom:10px}
+h2{font-size:1.5rem;margin:36px 0 10px}
+p,ul{margin-bottom:14px}
+ul{padding-left:1.3em}
+.meta{color:#5a4f44;font-size:.9375rem}
+a{color:#171310;text-decoration-color:#b08d4a;text-decoration-thickness:2px;text-underline-offset:4px}
+footer{max-width:46rem;margin:0 auto;padding:0 clamp(20px,5vw,32px) 60px;font-size:.9375rem;color:#5a4f44}
+footer a{margin-right:18px}
+:focus-visible{outline:2px solid #171310;outline-offset:3px}
